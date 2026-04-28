@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Wellness Factory Coaching | Luis Orlando</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --black: #0a0a0a;
+    --dark: #111111;
+    --card: #1a1a1a;
+    --border: #2a2a2a;
+    --white: #f5f5f5;
+    --muted: #888888;
+    --accent: #e8ff00;
+    --accent2: #ff4d00;
+    --mid: #333333;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Manrope', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--black); }
+  ::-webkit-scrollbar-thumb { background: var(--accent); }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 1.2rem 4rem;
+    display: flex; justify-content: space-between; align-items: center;
+    background: rgba(10,10,10,0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    letter-spacing: 0.1em;
+    color: var(--white);
+  }
+  .nav-logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; align-items: center; }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+    font-weight: 500;
+  }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-cta {
+    background: var(--accent) !important;
+    color: var(--black) !important;
+    padding: 0.6rem 1.4rem;
+    font-weight: 600 !important;
+  }
+  .nav-cta:hover { background: var(--accent2) !important; color: var(--white) !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    padding-top: 70px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Animated grid bg */
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(232,255,0,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(232,255,0,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+  }
+
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 6rem 4rem 6rem 5rem;
+    position: relative; z-index: 2;
+  }
+  .hero-tag {
+    font-size: 0.72rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 0.8rem;
+    font-weight: 600;
+  }
+  .hero-tag::before {
+    content: '';
+    width: 2rem; height: 2px;
+    background: var(--accent);
+    display: inline-block;
+  }
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(4rem, 7vw, 7rem);
+    line-height: 0.95;
+    letter-spacing: 0.02em;
+    margin-bottom: 1.8rem;
+    color: var(--white);
+  }
+  .hero h1 .highlight {
+    color: var(--accent);
+    display: block;
+  }
+  .hero p {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: var(--muted);
+    max-width: 400px;
+    margin-bottom: 2.5rem;
+  }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--accent);
+    color: var(--black);
+    border: none;
+    padding: 1rem 2rem;
+    font-family: 'Manrope', sans-serif;
+    font-size: 0.82rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+    display: inline-block;
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+  }
+  .btn-primary:hover { background: var(--accent2); color: var(--white); }
+  .btn-secondary {
+    background: transparent;
+    color: var(--white);
+    border: 1px solid var(--border);
+    padding: 1rem 2rem;
+    font-family: 'Manrope', sans-serif;
+    font-size: 0.82rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+
+  .hero-right {
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .hero-visual {
+    position: relative;
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+  }
+  /* Big number background */
+  .hero-bg-number {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28rem;
+    color: rgba(232,255,0,0.04);
+    position: absolute;
+    line-height: 1;
+    user-select: none;
+    animation: floatNum 6s ease-in-out infinite;
+  }
+  @keyframes floatNum {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+  }
+  .hero-stats-box {
+    position: relative; z-index: 2;
+    display: flex; flex-direction: column; gap: 1px;
+    width: 280px;
+  }
+  .hstat {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 1.5rem;
+    display: flex; align-items: center; gap: 1rem;
+    transition: border-color 0.3s;
+  }
+  .hstat:hover { border-color: var(--accent); }
+  .hstat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.5rem;
+    color: var(--accent);
+    line-height: 1;
+    min-width: 80px;
+  }
+  .hstat-label { color: var(--muted); font-size: 0.8rem; line-height: 1.5; }
+
+  /* TICKER */
+  .ticker {
+    background: var(--accent);
+    padding: 0.8rem 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .ticker-inner {
+    display: inline-block;
+    animation: ticker 20s linear infinite;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1rem;
+    letter-spacing: 0.15em;
+    color: var(--black);
+  }
+  @keyframes ticker {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* ABOUT */
+  .about {
+    padding: 8rem 5rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+  }
+  .section-tag {
+    font-size: 0.72rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 0.8rem;
+    font-weight: 600;
+  }
+  .section-tag::before {
+    content: '';
+    width: 2rem; height: 2px;
+    background: var(--accent);
+    display: inline-block;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.5rem, 4vw, 4rem);
+    letter-spacing: 0.03em;
+    line-height: 1;
+    color: var(--white);
+    margin-bottom: 1.5rem;
+  }
+  .section-title span { color: var(--accent); }
+  .section-body {
+    color: var(--muted);
+    line-height: 1.9;
+    font-size: 0.95rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .about-right { position: relative; }
+  .about-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 2.5rem;
+    border-left: 3px solid var(--accent);
+    margin-bottom: 1rem;
+  }
+  .about-card-icon { font-size: 1.5rem; margin-bottom: 0.8rem; }
+  .about-card h4 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.3rem;
+    letter-spacing: 0.05em;
+    color: var(--white);
+    margin-bottom: 0.5rem;
+  }
+  .about-card p { color: var(--muted); font-size: 0.88rem; line-height: 1.7; }
+
+  /* RESULTS */
+  .results {
+    padding: 8rem 5rem;
+    background: var(--dark);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .results-header { margin-bottom: 4rem; }
+  .results-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+  .result-card {
+    background: var(--black);
+    padding: 2.5rem;
+    transition: background 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .result-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 100%; height: 2px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transition: transform 0.3s;
+    transform-origin: left;
+  }
+  .result-card:hover::before { transform: scaleX(1); }
+  .result-card:hover { background: var(--card); }
+  .result-stars { color: var(--accent); font-size: 0.75rem; letter-spacing: 0.1em; margin-bottom: 1rem; }
+  .result-text {
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+    font-style: italic;
+  }
+  .result-author {
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--white);
+    font-weight: 600;
+  }
+  .result-detail {
+    font-size: 0.7rem;
+    color: var(--accent);
+    margin-top: 0.3rem;
+    letter-spacing: 0.1em;
+  }
+
+  /* SERVICES */
+  .services {
+    padding: 8rem 5rem;
+  }
+  .services-header { margin-bottom: 4rem; }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
+  .service-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 2.5rem;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .service-card::after {
+    content: attr(data-num);
+    position: absolute;
+    top: -1rem; right: 1rem;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 6rem;
+    color: rgba(232,255,0,0.05);
+    line-height: 1;
+    pointer-events: none;
+  }
+  .service-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-4px);
+  }
+  .service-card h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    letter-spacing: 0.05em;
+    color: var(--white);
+    margin-bottom: 1rem;
+    position: relative; z-index: 1;
+  }
+  .service-card p {
+    color: var(--muted);
+    font-size: 0.88rem;
+    line-height: 1.8;
+    position: relative; z-index: 1;
+  }
+  .service-tag {
+    display: inline-block;
+    background: rgba(232,255,0,0.1);
+    color: var(--accent);
+    font-size: 0.68rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.7rem;
+    margin-bottom: 1rem;
+    font-weight: 600;
+  }
+
+  /* BOOKING */
+  .booking {
+    padding: 8rem 5rem;
+    background: var(--accent);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .booking::before {
+    content: 'START';
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 25rem;
+    color: rgba(0,0,0,0.06);
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    white-space: nowrap;
+    letter-spacing: 0.05em;
+  }
+  .booking .section-tag { color: var(--black); justify-content: center; }
+  .booking .section-tag::before { background: var(--black); }
+  .booking .section-title { color: var(--black); }
+  .booking p { color: rgba(0,0,0,0.6); margin-bottom: 2.5rem; font-size: 1rem; line-height: 1.8; }
+  .btn-dark {
+    background: var(--black);
+    color: var(--accent);
+    border: none;
+    padding: 1.2rem 2.5rem;
+    font-family: 'Manrope', sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+    display: inline-block;
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
+  }
+  .btn-dark:hover { background: var(--accent2); color: var(--white); }
+
+  /* FOOTER */
+  footer {
+    padding: 2.5rem 5rem;
+    background: var(--black);
+    border-top: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    letter-spacing: 0.1em;
+    color: var(--white);
+  }
+  .footer-logo span { color: var(--accent); }
+  footer p { color: var(--muted); font-size: 0.78rem; letter-spacing: 0.05em; }
+
+  /* CHATBOT */
+  .chat-trigger {
+    position: fixed; bottom: 2rem; right: 2rem; z-index: 999;
+    width: 58px; height: 58px;
+    background: var(--accent);
+    border-radius: 4px;
+    border: none; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 0 30px rgba(232,255,0,0.3);
+    transition: all 0.3s;
+    font-size: 1.3rem;
+    clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%);
+  }
+  .chat-trigger:hover {
+    background: var(--accent2);
+    box-shadow: 0 0 40px rgba(255,77,0,0.4);
+    transform: translateY(-2px);
+  }
+  .chat-badge {
+    position: absolute; top: -5px; right: -5px;
+    width: 18px; height: 18px;
+    background: var(--accent2);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.6rem; color: white;
+    font-family: 'Manrope', sans-serif; font-weight: 700;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+  }
+
+  .chat-window {
+    position: fixed; bottom: 6rem; right: 2rem;
+    width: 360px;
+    background: var(--dark);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    box-shadow: 0 20px 80px rgba(0,0,0,0.6), 0 0 40px rgba(232,255,0,0.05);
+    z-index: 998;
+    display: flex; flex-direction: column;
+    max-height: 540px; overflow: hidden;
+    transform: scale(0.85) translateY(20px);
+    opacity: 0; pointer-events: none;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .chat-window.open {
+    transform: scale(1) translateY(0);
+    opacity: 1; pointer-events: all;
+  }
+  .chat-header {
+    background: var(--accent);
+    padding: 1rem 1.2rem;
+    display: flex; align-items: center; gap: 0.8rem;
+  }
+  .chat-avatar {
+    width: 36px; height: 36px;
+    background: rgba(0,0,0,0.2);
+    border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; font-weight: 700; color: var(--black);
+    font-family: 'Bebas Neue', sans-serif; letter-spacing: 0.05em;
+    flex-shrink: 0;
+  }
+  .chat-header-info { flex: 1; }
+  .chat-header-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1rem; letter-spacing: 0.08em;
+    color: var(--black); font-weight: 400;
+  }
+  .chat-header-status {
+    font-size: 0.7rem; color: rgba(0,0,0,0.6);
+    display: flex; align-items: center; gap: 0.3rem;
+    font-weight: 500;
+  }
+  .status-dot {
+    width: 6px; height: 6px;
+    background: #00c853; border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+  .chat-close {
+    background: none; border: none;
+    color: rgba(0,0,0,0.5); cursor: pointer;
+    font-size: 1.1rem; line-height: 1; padding: 0.2rem;
+  }
+  .chat-close:hover { color: var(--black); }
+
+  .demo-notice {
+    background: #1a1600;
+    border-bottom: 1px solid #3a3000;
+    padding: 0.6rem 1rem;
+    font-size: 0.72rem;
+    color: #c8a800;
+    line-height: 1.4; text-align: center;
+  }
+  .demo-notice strong { display: block; margin-bottom: 0.2rem; }
+
+  .chat-messages {
+    flex: 1; overflow-y: auto;
+    padding: 1rem;
+    display: flex; flex-direction: column; gap: 0.7rem;
+    max-height: 310px; scroll-behavior: smooth;
+  }
+  .chat-messages::-webkit-scrollbar { width: 3px; }
+  .chat-messages::-webkit-scrollbar-thumb { background: var(--border); }
+
+  .msg {
+    max-width: 84%;
+    padding: 0.7rem 0.9rem;
+    font-size: 0.84rem;
+    line-height: 1.6;
+    animation: msgIn 0.25s ease;
+    border-radius: 3px;
+  }
+  @keyframes msgIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .msg.bot {
+    background: var(--card);
+    color: var(--white);
+    border: 1px solid var(--border);
+    align-self: flex-start;
+  }
+  .msg.user {
+    background: var(--accent);
+    color: var(--black);
+    font-weight: 600;
+    align-self: flex-end;
+  }
+  .msg.typing {
+    background: var(--card);
+    border: 1px solid var(--border);
+    align-self: flex-start;
+    padding: 0.9rem;
+  }
+  .typing-dots { display: flex; gap: 4px; align-items: center; }
+  .typing-dots span {
+    width: 6px; height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+    animation: typingBounce 1.2s infinite;
+  }
+  .typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+  .typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes typingBounce {
+    0%, 60%, 100% { transform: translateY(0); }
+    30% { transform: translateY(-6px); }
+  }
+
+  .quick-replies {
+    padding: 0.5rem 1rem 0.7rem;
+    display: flex; flex-wrap: wrap; gap: 0.4rem;
+  }
+  .qr-btn {
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 0.4rem 0.75rem;
+    border-radius: 2px;
+    font-size: 0.76rem;
+    font-family: 'Manrope', sans-serif;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+  }
+  .qr-btn:hover {
+    background: var(--accent);
+    color: var(--black);
+    border-color: var(--accent);
+  }
+
+  .chat-input-area {
+    padding: 0.8rem 1rem;
+    border-top: 1px solid var(--border);
+    display: flex; gap: 0.5rem; align-items: center;
+  }
+  .chat-input {
+    flex: 1;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 0.6rem 1rem;
+    font-family: 'Manrope', sans-serif;
+    font-size: 0.84rem;
+    color: var(--white);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .chat-input::placeholder { color: #555; }
+  .chat-input:focus { border-color: var(--accent); }
+  .chat-send {
+    width: 36px; height: 36px;
+    background: var(--accent);
+    border: none; border-radius: 3px;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    transition: background 0.2s;
+  }
+  .chat-send:hover { background: var(--accent2); }
+  .chat-send svg { width: 15px; height: 15px; fill: var(--black); transform: translateX(1px); }
+
+  /* Scroll animations */
+  .fade-up {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 900px) {
+    nav { padding: 1.2rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { min-height: 280px; }
+    .hero-left { padding: 4rem 1.5rem; }
+    .about { grid-template-columns: 1fr; padding: 4rem 1.5rem; gap: 3rem; }
+    .results { padding: 4rem 1.5rem; }
+    .results-grid { grid-template-columns: 1fr; gap: 1rem; background: none; border: none; }
+    .result-card { border: 1px solid var(--border); }
+    .services { padding: 4rem 1.5rem; }
+    .services-grid { grid-template-columns: 1fr; }
+    .booking { padding: 4rem 1.5rem; }
+    footer { padding: 2rem 1.5rem; flex-direction: column; text-align: center; }
+    .chat-window { width: calc(100vw - 2rem); right: 1rem; bottom: 5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Wellness <span>Factory</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#results">Results</a></li>
+    <li><a href="#services">Programs</a></li>
+    <li><a href="#booking" class="nav-cta">Book Now</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">Toronto, Canada</div>
+    <h1>
+      Build the
+      <span class="highlight">body &</span>
+      <span class="highlight">life</span>
+      you want
+    </h1>
+    <p>Luis Orlando helps you break out of the cycle of same-old workouts and no results. Virtual & in-person coaching that's energetic, accountable, and actually works.</p>
+    <div class="hero-btns">
+      <a href="#booking" class="btn-primary">Start Today</a>
+      <a href="#results" class="btn-secondary">See Results</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-visual">
+      <div class="hero-bg-number">WF</div>
+      <div class="hero-stats-box">
+        <div class="hstat">
+          <div class="hstat-num">7+</div>
+          <div class="hstat-label">Years of coaching experience in Toronto</div>
+        </div>
+        <div class="hstat">
+          <div class="hstat-num">30lb</div>
+          <div class="hstat-label">Client weight loss results achieved</div>
+        </div>
+        <div class="hstat">
+          <div class="hstat-num">100%</div>
+          <div class="hstat-label">Virtual & in-person sessions available</div>
+        </div>
+        <div class="hstat">
+          <div class="hstat-num">★5.0</div>
+          <div class="hstat-label">Google rating from real clients</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner">
+    WELLNESS FACTORY COACHING &nbsp;·&nbsp; TORONTO, CANADA &nbsp;·&nbsp; VIRTUAL & IN-PERSON &nbsp;·&nbsp; WEIGHT LOSS &nbsp;·&nbsp; HEALTHY HABITS &nbsp;·&nbsp; ACCOUNTABILITY &nbsp;·&nbsp; TRANSFORM YOUR LIFE &nbsp;·&nbsp; WELLNESS FACTORY COACHING &nbsp;·&nbsp; TORONTO, CANADA &nbsp;·&nbsp; VIRTUAL & IN-PERSON &nbsp;·&nbsp; WEIGHT LOSS &nbsp;·&nbsp; HEALTHY HABITS &nbsp;·&nbsp; ACCOUNTABILITY &nbsp;·&nbsp; TRANSFORM YOUR LIFE &nbsp;·&nbsp;
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-left fade-up">
+    <div class="section-tag">Who Is Luis</div>
+    <h2 class="section-title">Energy That's <span>Contagious.</span> Results That Last.</h2>
+    <p class="section-body">Luis Orlando is a Toronto-based wellness coach known for his relentless energy, dynamic training style, and genuine investment in every client's success. Whether you train with him in-person or virtually, you get the same passion and drive — every single session.</p>
+    <p class="section-body">His approach isn't just about losing weight or getting fit. It's about building sustainable, healthy habits that stay with you for life.</p>
+    <a href="#booking" class="btn-primary">Book a Free Call</a>
+  </div>
+  <div class="about-right fade-up">
+    <div class="about-card">
+      <div class="about-card-icon">⚡</div>
+      <h4>Virtual Workouts That Actually Work</h4>
+      <p>Luis made virtual sessions fun, easy to follow, and highly effective — clients achieved serious results even during the pandemic from home.</p>
+    </div>
+    <div class="about-card">
+      <div class="about-card-icon">🎯</div>
+      <h4>Goal-Driven Accountability</h4>
+      <p>No more going at it alone with no direction. Luis sets you up with clear goals, consistent check-ins, and the accountability to actually hit them.</p>
+    </div>
+    <div class="about-card">
+      <div class="about-card-icon">🔁</div>
+      <h4>Healthy Habits for Life</h4>
+      <p>The goal isn't a quick fix — it's equipping you with tools and habits you'll carry for life. Real transformation, not temporary results.</p>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section class="results" id="results">
+  <div class="results-header fade-up">
+    <div class="section-tag">Real People. Real Results.</div>
+    <h2 class="section-title">What Clients <span>Say</span></h2>
+  </div>
+  <div class="results-grid">
+    <div class="result-card fade-up">
+      <div class="result-stars">★★★★★</div>
+      <p class="result-text">"He motivated me through losing 30lbs. Whether in person or virtually, his energy and drive was consistent and contagious. He truly enjoys teaching and inspiring EVERYONE!"</p>
+      <div class="result-author">Stacy S.</div>
+      <div class="result-detail">Lost 30lbs · Toronto</div>
+    </div>
+    <div class="result-card fade-up">
+      <div class="result-stars">★★★★★</div>
+      <p class="result-text">"Being a 1st time mom with a full-time job consumed me completely. Now I'm equipped with healthy habits for life. My health, energy, and self-esteem have all improved."</p>
+      <div class="result-author">Arcelia O.</div>
+      <div class="result-detail">New Mom · Toronto</div>
+    </div>
+    <div class="result-card fade-up">
+      <div class="result-stars">★★★★★</div>
+      <p class="result-text">"I was struggling with a sedentary lifestyle. I thought my body type was just genetics — Luis proved me wrong. The transformation has been real and lasting."</p>
+      <div class="result-author">Ricardo C.</div>
+      <div class="result-detail">Body Transformation · Toronto</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="services-header fade-up">
+    <div class="section-tag">Programs</div>
+    <h2 class="section-title">Choose Your <span>Path</span></h2>
+  </div>
+  <div class="services-grid">
+    <div class="service-card fade-up" data-num="01">
+      <div class="service-tag">Most Popular</div>
+      <h3>1:1 Personal Coaching</h3>
+      <p>Fully personalized sessions — in-person or virtual — built around your goals, schedule, and body. Direct access to Luis and his full energy every session.</p>
+    </div>
+    <div class="service-card fade-up" data-num="02">
+      <div class="service-tag">Virtual</div>
+      <h3>Online Training</h3>
+      <p>Train from anywhere in Canada. Luis's virtual sessions are fun, dynamic, and just as effective as in-person. No gym required.</p>
+    </div>
+    <div class="service-card fade-up" data-num="03">
+      <div class="service-tag">Lifestyle</div>
+      <h3>Habit & Wellness Program</h3>
+      <p>Focused on building long-term healthy habits — nutrition guidance, accountability check-ins, and a sustainable lifestyle overhaul that sticks.</p>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section class="booking" id="booking">
+  <div class="section-tag">Ready To Start?</div>
+  <h2 class="section-title">Book Your Free Discovery Call</h2>
+  <p>Not sure which program is right for you? Start with a free call. Luis will understand your goals and map out the exact plan to get you there.</p>
+  <a href="#" class="btn-dark" onclick="alert('Booking form connected to Google Calendar would open here'); return false;">Schedule Free Call →</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Wellness <span>Factory</span></div>
+  <p>© 2024 Wellness Factory Coaching — Toronto, Canada</p>
+  <p style="color:#555; font-size:0.75rem;">Luis Orlando | Fitness & Wellness Coach</p>
+</footer>
+
+<!-- CHAT TRIGGER -->
+<button class="chat-trigger" onclick="toggleChat()" aria-label="Chat">
+  💬
+  <div class="chat-badge">1</div>
+</button>
+
+<!-- CHAT WINDOW -->
+<div class="chat-window" id="chatWindow">
+  <div class="chat-header">
+    <div class="chat-avatar">WF</div>
+    <div class="chat-header-info">
+      <div class="chat-header-name">Wellness Factory Bot</div>
+      <div class="chat-header-status"><span class="status-dot"></span> Online now</div>
+    </div>
+    <button class="chat-close" onclick="toggleChat()">✕</button>
+  </div>
+
+  <div class="demo-notice">
+    <strong>⚠️ Demo Version</strong>
+    Pre-set questions only. For full AI experience, <a href="mailto:dev@example.com" style="color:#c8a800;">talk to the developer</a>.
+  </div>
+
+  <div class="chat-messages" id="chatMessages"></div>
+
+  <div class="quick-replies" id="quickReplies">
+    <button class="qr-btn" onclick="sendQuick('What programs does Luis offer?')">What programs?</button>
+    <button class="qr-btn" onclick="sendQuick('Do you offer virtual sessions?')">Virtual sessions?</button>
+    <button class="qr-btn" onclick="sendQuick('How do I book a session?')">How to book?</button>
+    <button class="qr-btn" onclick="sendQuick('Is there a free consultation?')">Free consult?</button>
+  </div>
+
+  <div class="chat-input-area">
+    <input class="chat-input" id="chatInput" type="text" placeholder="Ask something..." onkeydown="if(event.key==='Enter') sendMessage()"/>
+    <button class="chat-send" onclick="sendMessage()">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M2 21l21-9L2 3v7l15 2-15 2z"/></svg>
+    </button>
+  </div>
+</div>
+
+<script>
+  // Scroll animations
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Chat
+  let chatOpen = false, chatStarted = false;
+
+  function toggleChat() {
+    chatOpen = !chatOpen;
+    document.getElementById('chatWindow').classList.toggle('open', chatOpen);
+    document.querySelector('.chat-badge').style.display = 'none';
+    if (chatOpen && !chatStarted) { chatStarted = true; startChat(); }
+  }
+
+  function startChat() {
+    addBotMsg("Hey! 👋 Welcome to Wellness Factory Coaching.", 400);
+    addBotMsg("I'm here to answer your questions about Luis's programs. Tap a quick option below or type your question! ⚡", 1300);
+  }
+
+  const hardcoded = {
+    "What programs does Luis offer?": "Luis offers **1:1 Personal Coaching**, **Online Virtual Training**, and a **Habit & Wellness Program** focused on long-term lifestyle change. All programs are available in-person or virtually across Canada. 💪",
+    "Do you offer virtual sessions?": "Absolutely! Luis's virtual sessions are just as dynamic and effective as in-person. Clients across Canada train with him online and get the same energy and results. 🖥️",
+    "How do I book a session?": "Easy — just hit the **Book Now** button at the top of the page or the **Schedule Free Call** button below. You'll pick a time that works for you and get instant confirmation. 📅",
+    "Is there a free consultation?": "Yes! Luis offers a **free discovery call** for all new clients. It's a quick chat to understand your goals and figure out the best program for you — zero pressure. 🎯"
+  };
+
+  function addBotMsg(text, delay = 0) {
+    setTimeout(() => {
+      const typing = document.createElement('div');
+      typing.className = 'msg typing';
+      typing.innerHTML = '<div class="typing-dots"><span></span><span></span><span></span></div>';
+      const msgs = document.getElementById('chatMessages');
+      msgs.appendChild(typing);
+      msgs.scrollTop = msgs.scrollHeight;
+      setTimeout(() => {
+        typing.remove();
+        const msg = document.createElement('div');
+        msg.className = 'msg bot';
+        msg.innerHTML = text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+        msgs.appendChild(msg);
+        msgs.scrollTop = msgs.scrollHeight;
+      }, 850);
+    }, delay);
+  }
+
+  function addUserMsg(text) {
+    const msgs = document.getElementById('chatMessages');
+    const msg = document.createElement('div');
+    msg.className = 'msg user';
+    msg.textContent = text;
+    msgs.appendChild(msg);
+    msgs.scrollTop = msgs.scrollHeight;
+  }
+
+  function sendQuick(text) {
+    document.getElementById('quickReplies').style.display = 'none';
+    addUserMsg(text);
+    const answer = hardcoded[text];
+    if (answer) {
+      addBotMsg(answer, 200);
+      setTimeout(() => {
+        addBotMsg("Anything else? Or <a href='#booking' style='color:var(--accent);'>book your free call</a> with Luis right now! ⚡", 1500);
+      }, 1900);
+    }
+  }
+
+  function sendMessage() {
+    const input = document.getElementById('chatInput');
+    const text = input.value.trim();
+    if (!text) return;
+    input.value = '';
+    document.getElementById('quickReplies').style.display = 'none';
+    addUserMsg(text);
+
+    const matched = Object.keys(hardcoded).find(k =>
+      k.toLowerCase().includes(text.toLowerCase()) ||
+      text.toLowerCase().includes(k.toLowerCase().split(' ').slice(1, 4).join(' '))
+    );
+
+    if (matched) {
+      addBotMsg(hardcoded[matched], 200);
+      setTimeout(() => {
+        addBotMsg("Anything else? Or <a href='#booking' style='color:var(--accent);'>book your free call</a> now! ⚡", 1600);
+      }, 1900);
+    } else {
+      addBotMsg("Great question! For more details, the best move is to <a href='#booking' style='color:var(--accent);'>book a free discovery call</a> with Luis — he'll answer everything personally. 💪", 400);
+    }
+  }
+</script>
+</body>
+</html>
